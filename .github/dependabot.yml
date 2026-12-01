@@ -1,3 +1,9 @@
+# FROZEN as of 2026-12-01: version updates are PAUSED. Every ecosystem below has
+# open-pull-requests-limit: 0, which GitHub documents as the way to stop Dependabot opening
+# version-update PRs while keeping this configuration. To un-pause, restore the limits
+# (pip 5, npm 5, github-actions default = remove the line, docker 5). Everything else in
+# this file, including the vite/svelte major-version ignore block, is unchanged policy.
+#
 # Dependabot — keep dependencies patched without flooding a small maintainer team.
 # Each ecosystem opens ONE grouped PR per week (Monday), so a batch of bumps is one
 # review, not twenty. Security updates (separate from these version updates) still open
@@ -13,7 +19,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       python:
         patterns: ["*"]
@@ -23,7 +29,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       web:
         patterns: ["*"]
@@ -55,6 +61,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    open-pull-requests-limit: 0
     groups:
       actions:
         patterns: ["*"]
@@ -72,7 +79,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       docker:
         patterns: ["*"]

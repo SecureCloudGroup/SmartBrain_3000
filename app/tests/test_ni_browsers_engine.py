@@ -465,7 +465,9 @@ def test_a_rendered_card_has_its_own_interval_floor() -> None:
 def test_the_startup_sweep_ends_a_stray_engine_by_its_executable_path(tmp_path) -> None:
     engine_dir = tmp_path / "browsers" / "obscura" / "9.9.9"
     engine_dir.mkdir(parents=True)
-    stray_exe = engine_dir / "obscura"
+    # named "sleep": Ubuntu 26.04 runners ship coreutils as one multi-call binary that dispatches on argv[0]
+    # and exits 1 for an unknown name ("coreutils: unknown program"); the sweep matches the directory, not the name
+    stray_exe = engine_dir / "sleep"
     # copy, not copy2: macOS marks /bin/sleep ``restricted`` and refuses that flag on the copy (EPERM), so on T's
     # Mac this test stopped in its setup and the sweep went untested on the platform it runs on (2026-10-31)
     shutil.copy(os.path.realpath(shutil.which("sleep")), stray_exe)
